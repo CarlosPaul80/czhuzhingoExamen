@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="czhuzhingoExamen.Registro">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="15" Spacing="15">
+            <Label x:Name="lblUsuario" HorizontalOptions="End" />
+            <Label Text="REGISTRO" FontSize="18" HorizontalOptions="Center" />
+
+            <Grid RowDefinitions="Auto,Auto,Auto,Auto,Auto" ColumnDefinitions="*,*" RowSpacing="10">
+                <Label Grid.Row="0" Grid.Column="0" Text="FECHA" />
+                <DatePicker Grid.Row="0" Grid.Column="1" x:Name="dpFecha" />
+
+                <Label Grid.Row="1" Grid.Column="0" Text="PAIS" />
+                <Picker Grid.Row="1" Grid.Column="1" x:Name="pkPais">
+                    <Picker.ItemsSource>
+                        <x:Array Type="{x:Type x:String}">
+                            <x:String>Ecuador</x:String>
+                            <x:String>Perú</x:String>
+                        </x:Array>
+                    </Picker.ItemsSource>
+                </Picker>
+
+                <Label Grid.Row="2" Grid.Column="0" Text="CIUDAD" />
+                <Picker Grid.Row="2" Grid.Column="1" x:Name="pkCiudad">
+                    <Picker.ItemsSource>
+                        <x:Array Type="{x:Type x:String}">
+                            <x:String>Cuenca</x:String>
+                            <x:String>Quito</x:String>
+                        </x:Array>
+                    </Picker.ItemsSource>
+                </Picker>
+
+                <Label Grid.Row="3" Grid.Column="0" Text="Monto Inicial" />
+                <Entry Grid.Row="3" Grid.Column="1" x:Name="txtMonto" Placeholder="Monto" Keyboard="Numeric" />
+
+                <Button Grid.Row="4" Grid.Column="0" Text="Calcular Pago mensual" Clicked="BtnCalcular_Clicked" />
+                <Entry Grid.Row="4" Grid.Column="1" x:Name="txtPagoMensual" IsEnabled="False" />
+            </Grid>
+
+            <Grid RowDefinitions="Auto,Auto" ColumnDefinitions="*,*,*" ColumnSpacing="5">
+                <Label Grid.Row="0" Grid.Column="0" Text="NOMBRE" />
+                <Label Grid.Row="0" Grid.Column="1" Text="APELLIDO" />
+                <Label Grid.Row="0" Grid.Column="2" Text="EDAD" />
+
+                <Entry Grid.Row="1" Grid.Column="0" x:Name="txtNombre" />
+                <Entry Grid.Row="1" Grid.Column="1" x:Name="txtApellido" />
+                <Entry Grid.Row="1" Grid.Column="2" x:Name="txtEdad" Keyboard="Numeric"/>
+            </Grid>
+
+            <Button Text="Ver resumen" Clicked="BtnResumen_Clicked" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
